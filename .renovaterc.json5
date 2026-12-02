@@ -103,7 +103,7 @@
       commitMessageTopic: "action {{depName}}",
     },
     {
-      matchDatasources: ["github-releases"],
+      matchDatasources: ["github-releases", "github-release-attachments"],
       semanticCommitScope: "github-release",
       commitMessageTopic: "release {{depName}}",
     },
@@ -141,7 +141,7 @@
       addLabels: ["renovate/github-action"],
     },
     {
-      matchDatasources: ["github-releases"],
+      matchDatasources: ["github-releases", "github-release-attachments"],
       addLabels: ["renovate/github-release"],
     },
     {
@@ -173,7 +173,10 @@
         // version: 1.15.1
         // # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
         // KUBERNETES_VERSION=v1.31.1
-        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( repository=(?<registryUrl>\\S+))?\\n.+(:\\s|=)(&\\S+\\s)?(?<currentValue>\\S+)",
+        // # renovate: datasource=github-release-attachments depName=christiaangoossens/hass-oidc-auth
+        // OIDC_VERSION: v1.3.0
+        // OIDC_SHA256: <sha256 of the release asset, updated together with the version>
+        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( repository=(?<registryUrl>\\S+))?\\n.+(:\\s|=)(&\\S+\\s)?(?<currentValue>\\S+)(\\n.+(:\\s|=)(?<currentDigest>[a-f0-9]{64}))?",
         // # renovate: datasource=docker depName=ghcr.io/prometheus-operator/prometheus-operator
         // https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.80.0/example/prometheus-operator-crd/monitoring.coreos.com_alertmanagerconfigs.yaml
         "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n.+/(?<currentValue>(v|\\d)[^/]+)",

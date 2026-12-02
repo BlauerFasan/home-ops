@@ -125,7 +125,7 @@ spec:
             image: *image
             command: ["/bin/sh", "-c"]
             env:
-              # renovate: datasource=github-releases depName=christiaangoossens/hass-oidc-auth
+              # renovate: datasource=github-release-attachments depName=christiaangoossens/hass-oidc-auth
               OIDC_VERSION: v1.3.0
               OIDC_SHA256: ff987029cf5888bb922ba3374e758aa44824d28944a5b4e5a1515965e7dddccb
             args:
