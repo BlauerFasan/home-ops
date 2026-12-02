@@ -31,7 +31,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/codewithcj/sparkyfitness-garmin
               repository: ghcr.io/codewithcj/sparkyfitness-garmin
-              tag: v1.12.1@sha256:d7d9a89bad0ed82954fe6dfbe69022c87adbd33889b36e2cc0c5d00ffc271c1a
+              tag: v1.13.2@sha256:c3f316e56b7330f18bc42dab722101c220b0266d5df3864ed5d2af6e7de83919
 
             env:
               GARMIN_SERVICE_PORT: "8000"
