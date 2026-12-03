@@ -9,9 +9,8 @@ metadata:
     hajimari.io/group: "services"
     hajimari.io/icon: "run-fast"
 spec:
-  # Gleicher Wert wie der Gatus-Check, gesetzt in ks.yaml (GATUS_SUBDOMAIN, GATUS_DOMAIN).
   hostnames:
-    - "${GATUS_SUBDOMAIN}.${GATUS_DOMAIN}"
+    - "${GATUS_SUBDOMAIN}.${SECRET_DOMAIN_3}"
   parentRefs:
     - name: envoy-internal
       namespace: network
