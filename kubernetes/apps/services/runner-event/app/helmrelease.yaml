@@ -1,0 +1,123 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app runner-event
+
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: runner-event
+  interval: 1h
+
+  maxHistory: 5
+  install:
+    remediation:
+      retries: 5
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 5
+  uninstall:
+    keepHistory: false
+
+  values:
+    controllers:
+      runner-event:
+        type: deployment
+        strategy: RollingUpdate
+        replicas: 1
+
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+        initContainers:
+          # 1. Datenbank und eigenen Benutzer anlegen. Nur dieser Container sieht den Superuser.
+          init-db:
+            image:
+              repository: ghcr.io/home-operations/postgres-init
+              tag: "18.3"
+              pullPolicy: IfNotPresent
+            envFrom:
+              - secretRef:
+                  name: runner-event-init-db
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+
+          # 2. Migrationen mit demselben Image wie die App. Schlägt sie fehl, startet die neue Version nicht.
+          migrate:
+            dependsOn: init-db
+            image: &image
+              repository: ghcr.io/blauerfasan/runner-event
+              tag: sha-d159fb953d33ad21b680c9c4f6233fc4484ba32b@sha256:07a0ed05597364002b82653f525469d5ec58bbd42517e9cd4a56e19f6a6dc5c7
+              pullPolicy: IfNotPresent
+            args:
+              - migrate
+            envFrom: &envFrom
+              - secretRef:
+                  name: runner-event-secret
+            securityContext: *securityContext
+
+        containers:
+          app:
+            image: *image
+            env:
+              HTTP_ADDR: ":8080"
+            envFrom: *envFrom
+
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: &port 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              startup:
+                enabled: false
+
+            securityContext: *securityContext
+
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+
+    defaultPodOptions:
+      # Registry-Secret nur hier, nie als Umgebung eines Containers.
+      imagePullSecrets:
+        - name: blauerfasan-ghcr-auth
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: *port
