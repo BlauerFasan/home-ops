@@ -12,5 +12,5 @@ resources:
   - ./namespace.yaml
   # Flux-Kustomizations
   # - ./authentik/ks.yaml
-  - ./database/ks.yaml
+  - ./cloudnative-pg/ks.yaml
   # - ./runner-event/ks.yaml
