@@ -13,4 +13,4 @@ resources:
   # Flux-Kustomizations
   # - ./authentik/ks.yaml
   - ./cloudnative-pg/ks.yaml
-  # - ./runner-event/ks.yaml
+  - ./runner-event/ks.yaml

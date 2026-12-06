@@ -5,18 +5,17 @@ kind: Kustomization
 metadata:
   name: &app runner-event
 spec:
-  targetNamespace: services
+  targetNamespace: club
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  path: ./kubernetes/apps/services/runner-event/app
+  path: ./kubernetes/apps/club/runner-event/app
   components:
     - ../../../../components/gatus/guarded
   dependsOn:
     - name: envoy-gateway
       namespace: network
-    - name: cloudnative-pg-cluster
-      namespace: database
+    - name: club-cluster
   sourceRef:
     kind: GitRepository
     name: flux-system
