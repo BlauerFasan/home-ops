@@ -5,7 +5,7 @@ kind: Kustomization
 metadata:
   name: &app club-cluster
 spec:
-  targetNamespace: database
+  targetNamespace: club
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
