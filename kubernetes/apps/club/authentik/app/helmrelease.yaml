@@ -59,6 +59,8 @@ spec:
 
     authentik:
       log_level: info
+      web:
+        base_url: "https://auth.dsr.${SECRET_DOMAIN_3}"
       email:
         use_tls: false
       outposts:
