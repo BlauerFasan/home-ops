@@ -77,7 +77,17 @@ spec:
               - hostname: "*.${SECRET_DOMAIN_2}"
                 originRequest:
                   http2Origin: true
-                  originServerName: external.${SECRET_DOMAIN}
+                  originServerName: external.${SECRET_DOMAIN_2}
+                service: https://envoy-external.{{ .Release.Namespace }}.svc.cluster.local:443
+              - hostname: "*.${SECRET_DOMAIN_3}"
+                originRequest:
+                  http2Origin: true
+                  originServerName: external.${SECRET_DOMAIN_3}
+                service: https://envoy-external.{{ .Release.Namespace }}.svc.cluster.local:443
+              - hostname: "*.${SECRET_DOMAIN_4}"
+                originRequest:
+                  http2Origin: true
+                  originServerName: external.${SECRET_DOMAIN_4}
                 service: https://envoy-external.{{ .Release.Namespace }}.svc.cluster.local:443
               - service: http_status:404
     persistence:
