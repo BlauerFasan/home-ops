@@ -33,7 +33,8 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   commonName: "${SECRET_DOMAIN_3}"
-  dnsNames: ["${SECRET_DOMAIN_3}", "*.${SECRET_DOMAIN_3}"]
+  # *.dsr: ein Wildcard deckt nur eine Ebene ab, auth.dsr.<domain> (Club-Authentik) braucht einen eigenen
+  dnsNames: ["${SECRET_DOMAIN_3}", "*.${SECRET_DOMAIN_3}", "*.dsr.${SECRET_DOMAIN_3}"]
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
