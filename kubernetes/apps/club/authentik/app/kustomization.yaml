@@ -16,7 +16,7 @@ configMapGenerator:
     files:
       - ./branding/logo.svg
       - ./branding/favicon.ico
-      - ./branding/hintergrund.svg
+      - ./branding/hintergrund-2.svg
       - ./branding/barlow-latin-400-normal.woff2
       - ./branding/barlow-latin-600-normal.woff2
       - ./branding/barlow-latin-700-normal.woff2

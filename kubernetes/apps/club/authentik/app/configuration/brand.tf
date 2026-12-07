@@ -5,7 +5,8 @@
 
 locals {
   branding        = "/static/dist/custom"
-  flow_background = "${local.branding}/hintergrund.svg"
+  # Neuer Dateiname bei jeder Änderung: Browser halten /static/ lange im Cache.
+  flow_background = "${local.branding}/hintergrund-2.svg"
   # Karte rechts, Hintergrund mit Logo links wie in der Skizze. Am Handy nur die Karte.
   flow_layout = "content_right"
   # https://auth.dsr.<domain>/ → auth.dsr.<domain>
