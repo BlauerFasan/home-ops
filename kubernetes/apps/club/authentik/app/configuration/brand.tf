@@ -17,8 +17,8 @@ resource "authentik_brand" "runner-event" {
   default = false
 
   branding_title                   = "Dä Schnällscht Rorschacher"
-  branding_logo                    = "${local.branding}/logo.png"
-  branding_favicon                 = "${local.branding}/favicon.png"
+  branding_logo                    = "${local.branding}/logo.svg"
+  branding_favicon                 = "${local.branding}/favicon.ico"
   branding_default_flow_background = local.flow_background
   branding_custom_css              = file("${path.module}/branding.css")
 

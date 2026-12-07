@@ -14,8 +14,8 @@ resources:
 configMapGenerator:
   - name: authentik-branding
     files:
-      - ./branding/logo.png
-      - ./branding/favicon.png
+      - ./branding/logo.svg
+      - ./branding/favicon.ico
       - ./branding/hintergrund.svg
       - ./branding/barlow-latin-400-normal.woff2
       - ./branding/barlow-latin-600-normal.woff2
