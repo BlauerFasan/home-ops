@@ -45,6 +45,16 @@ spec:
             - secretRef:
                   name: authentik-init-db
 
+      # Branding für runner-event (kustomization.yaml, configuration/brand.tf)
+      volumes:
+        - name: branding
+          configMap:
+            name: authentik-branding
+      volumeMounts:
+        - name: branding
+          mountPath: /web/dist/custom
+          readOnly: true
+
       metrics:
         enabled: true
         serviceMonitor:

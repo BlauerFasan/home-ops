@@ -1,0 +1,92 @@
+/*
+ * Login-Seite von Authentik nach ADR 0006. Werte aus web/src/styles/tokens.css von runner-event:
+ * Blau für Bedienung, Rot nur als Akzent (Linie), Schrift Barlow, selbst ausgeliefert.
+ * Gesetzt werden vor allem die Variablen von PatternFly (Version 4 und 5), weil sie
+ * auch in die Komponenten mit Shadow DOM vererbt werden.
+ */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/dist/custom/barlow-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/dist/custom/barlow-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/dist/custom/barlow-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/dist/custom/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+
+:root,
+:host {
+  /* PatternFly 4 */
+  --pf-global--FontFamily--sans-serif: "Barlow", system-ui, sans-serif;
+  --pf-global--FontFamily--heading--sans-serif: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --pf-global--primary-color--100: #2b5597;
+  --pf-global--primary-color--200: #1b3360;
+  --pf-global--link--Color: #2b5597;
+  --pf-global--link--Color--hover: #1b3360;
+  --pf-global--active-color--100: #2b5597;
+  --pf-global--Color--100: #141a21;
+  --pf-global--Color--200: #545e69;
+  --pf-global--BackgroundColor--100: #ffffff;
+  --pf-global--BorderColor--100: #d8dee5;
+  --pf-global--danger-color--100: #b42318;
+  --pf-global--success-color--100: #166b2e;
+  --pf-global--warning-color--100: #8a5a00;
+  --pf-global--BorderRadius--sm: 10px;
+
+  /* PatternFly 5 */
+  --pf-v5-global--FontFamily--text: "Barlow", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --pf-v5-global--primary-color--100: #2b5597;
+  --pf-v5-global--primary-color--200: #1b3360;
+  --pf-v5-global--link--Color: #2b5597;
+  --pf-v5-global--link--Color--hover: #1b3360;
+  --pf-v5-global--Color--100: #141a21;
+  --pf-v5-global--Color--200: #545e69;
+  --pf-v5-global--BackgroundColor--100: #ffffff;
+  --pf-v5-global--BorderColor--100: #d8dee5;
+  --pf-v5-global--danger-color--100: #b42318;
+  --pf-v5-global--success-color--100: #166b2e;
+  --pf-v5-global--warning-color--100: #8a5a00;
+  --pf-v5-global--BorderRadius--sm: 10px;
+}
+
+/* Karte: Schwung-Linie oben als einziger roter Akzent */
+.pf-c-login__main,
+.pf-v5-c-login__main {
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(90deg, #b8262c 0%, #b8262c 30%, #2b5597 65%, #2d7dc2 100%) 1;
+  border-radius: 10px;
+}
+
+/* Bedienbar am Handy: Touchflächen 48 px */
+.pf-c-button,
+.pf-v5-c-button,
+.pf-c-form-control,
+.pf-v5-c-form-control {
+  min-height: 48px;
+}
+
+/* Sichtbarer Fokus in Blau */
+:focus-visible {
+  outline: 3px solid #2b5597;
+  outline-offset: 2px;
+}

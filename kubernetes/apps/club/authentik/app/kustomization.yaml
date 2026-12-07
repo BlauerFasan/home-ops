@@ -8,4 +8,21 @@ resources:
   - ./helmrelease.yaml
   - ./ocirepository.yaml
   - ./secrets.sops.yaml
-  # - ./referencegrant.yaml
+
+# Logo, Favicon, Hintergrund und Schrift (Barlow, OFL) für die Login-Seite von runner-event.
+# Im Server-Pod unter /web/dist/custom, ausgeliefert unter /static/dist/custom/ (configuration/brand.tf).
+configMapGenerator:
+  - name: authentik-branding
+    files:
+      - ./branding/logo.png
+      - ./branding/favicon.png
+      - ./branding/hintergrund.svg
+      - ./branding/barlow-latin-400-normal.woff2
+      - ./branding/barlow-latin-600-normal.woff2
+      - ./branding/barlow-latin-700-normal.woff2
+      - ./branding/barlow-condensed-latin-700-normal.woff2
+      - ./branding/Barlow-OFL.txt
+      - ./branding/Barlow-Condensed-OFL.txt
+generatorOptions:
+  # Fester Name, damit die HelmRelease ihn findet. Neustart bei Änderung über reloader.
+  disableNameSuffixHash: true
