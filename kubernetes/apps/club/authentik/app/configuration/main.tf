@@ -6,8 +6,12 @@ terraform {
       version = "2026.8.2"
     }
     sops = {
-      source = "carlpett/sops"
+      source  = "carlpett/sops"
       version = "1.4.1"
+    }
+    http = {
+      source  = "hashicorp/http"
+      version = "3.5.0"
     }
   }
 }

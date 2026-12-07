@@ -118,7 +118,7 @@ resource "authentik_flow_stage_binding" "runner-event-registrierung-konto" {
 }
 
 resource "authentik_policy_binding" "runner-event-registrierung-konto-neue-adresse" {
-  target = authentik_flow_stage_binding.runner-event-registrierung-konto.id
+  target = local.policy_ziel["runner-event-registrierung-konto"]
   policy = authentik_policy_expression.runner-event-registrierung-neue-adresse.id
   order  = 0
 }
@@ -155,7 +155,7 @@ resource "authentik_flow_stage_binding" "runner-event-registrierung-anmelden" {
 }
 
 resource "authentik_policy_binding" "runner-event-registrierung-anmelden-bestaetigt" {
-  target = authentik_flow_stage_binding.runner-event-registrierung-anmelden.id
+  target = local.policy_ziel["runner-event-registrierung-anmelden"]
   policy = authentik_policy_expression.runner-event-bestaetigt-mit-passwort.id
   order  = 0
 }

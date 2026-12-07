@@ -90,3 +90,13 @@
   outline: 3px solid #2b5597;
   outline-offset: 2px;
 }
+
+/*
+ * «Erstellt durch authentik» im Fuss ausblenden. Er ist der letzte Eintrag der Liste in
+ * ak-brand-links, nach den Fusslinks aus den Einstellungen (später «Datenschutz»), die bleiben.
+ * Die erste Regel greift im Shadow DOM der Komponente, die zweite, falls sie ohne rendert.
+ */
+:host(ak-brand-links) li:last-child,
+ak-brand-links li:last-child {
+  display: none;
+}

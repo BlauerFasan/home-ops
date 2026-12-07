@@ -63,7 +63,7 @@ resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-mail" {
 }
 
 resource "authentik_policy_binding" "runner-event-passwort-vergessen-mail-bestehend" {
-  target = authentik_flow_stage_binding.runner-event-passwort-vergessen-mail.id
+  target = local.policy_ziel["runner-event-passwort-vergessen-mail"]
   policy = authentik_policy_expression.runner-event-bestehendes-konto.id
   order  = 0
 }
@@ -84,7 +84,7 @@ resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-ende" {
 }
 
 resource "authentik_policy_binding" "runner-event-passwort-vergessen-ende-unbekannt" {
-  target = authentik_flow_stage_binding.runner-event-passwort-vergessen-ende.id
+  target = local.policy_ziel["runner-event-passwort-vergessen-ende"]
   policy = authentik_policy_expression.runner-event-bestehendes-konto.id
   negate = true
   order  = 0
@@ -144,7 +144,7 @@ resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-anmelde
 }
 
 resource "authentik_policy_binding" "runner-event-passwort-vergessen-anmelden-bestaetigt" {
-  target = authentik_flow_stage_binding.runner-event-passwort-vergessen-anmelden.id
+  target = local.policy_ziel["runner-event-passwort-vergessen-anmelden"]
   policy = authentik_policy_expression.runner-event-bestaetigt-mit-passwort.id
   order  = 0
 }

@@ -76,7 +76,7 @@ resource "authentik_flow_stage_binding" "runner-event-login-passwort" {
 }
 
 resource "authentik_policy_binding" "runner-event-login-passwort-hat-passwort" {
-  target = authentik_flow_stage_binding.runner-event-login-passwort.id
+  target = local.policy_ziel["runner-event-login-passwort"]
   policy = authentik_policy_expression.runner-event-hat-passwort.id
   order  = 0
 }
@@ -150,7 +150,7 @@ resource "authentik_flow_stage_binding" "runner-event-login-name" {
 }
 
 resource "authentik_policy_binding" "runner-event-login-name-neu" {
-  target = authentik_flow_stage_binding.runner-event-login-name.id
+  target = local.policy_ziel["runner-event-login-name"]
   policy = authentik_policy_expression.runner-event-neues-konto.id
   order  = 0
 }
@@ -174,7 +174,7 @@ resource "authentik_flow_stage_binding" "runner-event-login-konto-anlegen" {
 }
 
 resource "authentik_policy_binding" "runner-event-login-konto-anlegen-neu" {
-  target = authentik_flow_stage_binding.runner-event-login-konto-anlegen.id
+  target = local.policy_ziel["runner-event-login-konto-anlegen"]
   policy = authentik_policy_expression.runner-event-neues-konto.id
   order  = 0
 }
@@ -204,7 +204,7 @@ resource "authentik_flow_stage_binding" "runner-event-login-mail-link" {
 
 # Wer ein Passwort hat, meldet sich mit dem Passwort an. Vergessen: «Passwort vergessen».
 resource "authentik_policy_binding" "runner-event-login-mail-link-ohne-passwort" {
-  target = authentik_flow_stage_binding.runner-event-login-mail-link.id
+  target = local.policy_ziel["runner-event-login-mail-link"]
   policy = authentik_policy_expression.runner-event-hat-passwort.id
   negate = true
   order  = 0
@@ -244,7 +244,7 @@ resource "authentik_policy_expression" "runner-event-adresse-bestaetigt" {
 }
 
 resource "authentik_policy_binding" "runner-event-login-anmelden-bestaetigt" {
-  target = authentik_flow_stage_binding.runner-event-login-anmelden.id
+  target = local.policy_ziel["runner-event-login-anmelden"]
   policy = authentik_policy_expression.runner-event-adresse-bestaetigt.id
   order  = 0
 }
