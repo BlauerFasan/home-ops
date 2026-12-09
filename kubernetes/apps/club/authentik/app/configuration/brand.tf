@@ -4,7 +4,7 @@
 # unter /static/dist/custom/ aus, nichts kommt von fremden Servern (auch keine Schrift).
 
 locals {
-  branding        = "/static/dist/custom"
+  branding = "/static/dist/custom"
   # Neuer Dateiname bei jeder Änderung: Browser halten /static/ lange im Cache.
   flow_background = "${local.branding}/hintergrund-2.svg"
   # Karte rechts, Hintergrund mit Logo links wie in der Skizze. Am Handy nur die Karte.

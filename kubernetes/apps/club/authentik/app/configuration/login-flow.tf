@@ -29,8 +29,12 @@ resource "authentik_flow" "runner-event-login" {
 resource "authentik_stage_identification" "runner-event-identifikation" {
   name        = "runner-event-identifikation"
   user_fields = ["email"]
-  # Schritt 3: soziale Quellen hier eintragen.
-  sources = []
+  # Soziale Quellen als Knöpfe (quellen.tf). Apple und Microsoft folgen.
+  sources = [
+    authentik_source_oauth.google.uuid,
+    authentik_source_oauth.facebook.uuid,
+  ]
+  show_source_labels = true
 
   case_insensitive_matching = true
   # Unbekannte Adressen laufen weiter (neues Konto), ohne zu verraten, ob es ein Konto gibt.
