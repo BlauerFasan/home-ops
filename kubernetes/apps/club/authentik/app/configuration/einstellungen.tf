@@ -11,4 +11,15 @@ resource "authentik_system_settings" "einstellungen" {
   default_user_change_email    = false
   default_user_change_username = false
   default_user_change_name     = true
+
+  # Ausdrücklich gesetzt: Ohne Angabe schreibt der Provider seinen Standard (alles false),
+  # auch über Werte, die in der Oberfläche gesetzt wurden.
+  # core_default_app_access aus: Eine Anwendung ohne Bindung ist für niemanden offen.
+  # runner-event erlaubt den Zugriff über eine eigene Bindung (app-runner-event.tf).
+  flags = jsonencode({
+    core_default_app_access                = false
+    enterprise_audit_include_expanded_diff = false
+    flows_continuous_login                 = false
+    rbac_custom_permissions                = false
+  })
 }

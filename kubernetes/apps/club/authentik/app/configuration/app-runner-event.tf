@@ -44,11 +44,11 @@ resource "authentik_provider_oauth2" "runner-event-provider" {
       url               = data.sops_file.secrets.data["runner-event_redirect-url"],
     },
     # Lokal mit make dev (optional, nur für die Abnahme von 2.1c.c):
-    # {
-    #   matching_mode     = "strict",
-    #   redirect_uri_type = "authorization",
-    #   url               = "https://dsr.graf.productions/api/v1/login/callback",
-    # },
+    {
+      matching_mode     = "strict",
+      redirect_uri_type = "authorization",
+      url               = "http://localhost:8080/api/v1/login/callback",
+    },
   ]
 
   grant_types = ["authorization_code"]
@@ -86,4 +86,18 @@ resource "authentik_application" "runner-event-app" {
   protocol_provider = authentik_provider_oauth2.runner-event-provider.id
   open_in_new_tab   = false
   meta_launch_url   = data.sops_file.secrets.data["runner-event_endpoint"]
+}
+
+# Jede Person mit Konto darf sich anmelden, die Rechte prüft die App (Prüfliste 2.1c.b).
+# Ausdrücklich gebunden, weil core_default_app_access aus bleibt (einstellungen.tf): Ohne
+# Bindung wäre die Anwendung für niemanden zugänglich, auch nicht für Admins.
+resource "authentik_policy_expression" "runner-event-zugriff" {
+  name       = "runner-event-zugriff"
+  expression = "return True"
+}
+
+resource "authentik_policy_binding" "runner-event-zugriff" {
+  target = authentik_application.runner-event-app.uuid
+  policy = authentik_policy_expression.runner-event-zugriff.id
+  order  = 0
 }
