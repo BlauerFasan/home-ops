@@ -1,17 +1,20 @@
-# Soziale Quellen für runner-event (ADR 0009): Google und Facebook. Apple und Microsoft folgen.
+# Soziale Quellen für runner-event (ADR 0009): nur Google. Apple, Microsoft und Facebook
+# weggelassen (ADR 0009, Ergänzung 09.12.2026).
 #
 # Beim Anbieter anmelden (Mensch), Redirect-URI jeweils genau:
 #   Google:   https://auth.dsr.<domain>/source/oauth/callback/google/
-#   Facebook: https://auth.dsr.<domain>/source/oauth/callback/facebook/
-# Client-ID und Secret in secrets.sops.json unter google_client-id, google_client-secret,
-# facebook_client-id, facebook_client-secret.
+# Client-ID und Secret in secrets.sops.json unter google_client-id und google_client-secret.
 #
-# Verknüpfen nur über eine bestätigte Mailadresse (ADR 0009, Prüfliste 2.1c.b):
-# - Google: verknüpft über die Mailadresse, aber nur, wenn Google sie als bestätigt meldet.
-#   Sonst gibt die Zuordnung keine Adresse weiter, es entsteht ein eigenes Konto.
-# - Facebook: Ob Facebook die Adresse bestätigt, ist nicht geklärt. Deshalb kein Verknüpfen:
-#   Gibt es die Adresse schon, lehnt Authentik die Anmeldung ab (email_deny), und
-#   email_verified bleibt false. Entscheid des Menschen offen.
+# Konten werden nie zusammengeführt (ADR 0009, Ergänzung 09.12.2026, Pre-Hijacking):
+# - Google: schreibt die Adresse nur, wenn Google sie als bestätigt meldet. Gibt es die
+#   Adresse schon, lehnt Authentik die Anmeldung ab (email_deny), der Mensch nimmt den
+#   bisherigen Weg. Ohne bestätigte Adresse bleibt sie leer, und Authentik lehnt die
+#   Anmeldung ebenfalls ab (leere Adresse bei email_deny, matcher.py). Dann bleibt der
+#   Mail-Link.
+# - Facebook ist weggelassen: Es liefert kein email_verified (claims_supported geprüft
+#   09.12.2026), und ohne Adresse bekämen Eltern weder Quittungen noch Erinnerungen.
+#   Microsoft ebenso (kein verlässliches email_verified), Apple wegen der Kosten. Eine
+#   Quelle ohne verlässliche Bestätigung kommt nur mit eigener Bestätigung per Mail dazu.
 #
 # Die Zuordnungen laufen auch bei späteren Logins und führen Adresse und Bestätigung nach.
 
@@ -79,7 +82,7 @@ resource "authentik_property_mapping_source_oauth" "runner-event-google" {
             "email": adresse,
             "attributes": {"email_verified_address": adresse},
         }
-    # Nicht bestätigt: keine Adresse, also auch kein Verknüpfen über die Adresse.
+    # Nicht bestätigt: keine Adresse, Authentik lehnt die Anmeldung über Google ab.
     return {
         "username": "google-" + str(info.get("sub")),
         "email": "",
@@ -96,37 +99,8 @@ resource "authentik_source_oauth" "google" {
 
   authentication_flow = authentik_flow.runner-event-quelle-anmelden.uuid
   enrollment_flow     = authentik_flow.runner-event-quelle-registrierung.uuid
-  user_matching_mode  = "email_link"
-  property_mappings   = [authentik_property_mapping_source_oauth.runner-event-google.id]
-
-  promoted = true
-}
-
-# --- Facebook ---
-
-resource "authentik_property_mapping_source_oauth" "runner-event-facebook" {
-  name       = "runner-event: Facebook"
-  expression = <<-EOT
-    adresse = (info.get("email") or "").strip()
-    # Stabiler Benutzername, die Adresse gilt nicht als bestätigt (kein email_verified_address).
-    return {
-        "username": "facebook-" + str(info.get("id")),
-        "email": adresse,
-    }
-  EOT
-}
-
-resource "authentik_source_oauth" "facebook" {
-  name            = "Facebook"
-  slug            = "facebook"
-  provider_type   = "facebook"
-  consumer_key    = data.sops_file.secrets.data["facebook_client-id"]
-  consumer_secret = data.sops_file.secrets.data["facebook_client-secret"]
-
-  authentication_flow = authentik_flow.runner-event-quelle-anmelden.uuid
-  enrollment_flow     = authentik_flow.runner-event-quelle-registrierung.uuid
   user_matching_mode  = "email_deny"
-  property_mappings   = [authentik_property_mapping_source_oauth.runner-event-facebook.id]
+  property_mappings   = [authentik_property_mapping_source_oauth.runner-event-google.id]
 
   promoted = true
 }

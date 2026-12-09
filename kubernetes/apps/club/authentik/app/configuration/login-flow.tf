@@ -29,10 +29,9 @@ resource "authentik_flow" "runner-event-login" {
 resource "authentik_stage_identification" "runner-event-identifikation" {
   name        = "runner-event-identifikation"
   user_fields = ["email"]
-  # Soziale Quellen als Knöpfe (quellen.tf). Apple und Microsoft folgen.
+  # Soziale Quelle als Knopf (quellen.tf), nur Google (ADR 0009, Ergänzung 09.12.2026).
   sources = [
     authentik_source_oauth.google.uuid,
-    authentik_source_oauth.facebook.uuid,
   ]
   show_source_labels = true
 

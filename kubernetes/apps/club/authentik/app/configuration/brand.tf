@@ -30,7 +30,7 @@ resource "authentik_brand" "runner-event" {
   # Auch wer Authentik direkt aufruft, landet in diesen Flows.
   flow_authentication = authentik_flow.runner-event-login.uuid
   flow_recovery       = authentik_flow.runner-event-passwort-vergessen.uuid
-  flow_invalidation   = data.authentik_flow.default-invalidation-flow.id
+  flow_invalidation   = authentik_flow.runner-event-abmelden.uuid
   # Kein flow_user_settings: Mailadresse und Benutzername bleiben unveränderbar
   # (Prüfliste 2.1c.b, Entscheid 20). Wird mit Schritt 4 entschieden.
 

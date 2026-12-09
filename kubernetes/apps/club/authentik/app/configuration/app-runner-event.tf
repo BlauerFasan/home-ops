@@ -62,7 +62,8 @@ resource "authentik_provider_oauth2" "runner-event-provider" {
   sub_mode = "hashed_user_id"
 
   authorization_flow = data.authentik_flow.default-provider-authorization-implicit-consent.id
-  invalidation_flow  = data.authentik_flow.default-provider-invalidation-flow.id
+  # Beendet auch die Sitzung bei Authentik und leitet zur App (abmelden-flow.tf, Entscheid 16).
+  invalidation_flow = authentik_flow.runner-event-abmelden.uuid
   # Flow nach ADR 0009: Mail-Link ohne Passwort, später die Quellen (login-flow.tf).
   authentication_flow = authentik_flow.runner-event-login.uuid
 
