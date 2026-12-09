@@ -2,8 +2,8 @@
 #
 # Ablauf:
 #   10 Identifikation  Mailadresse, verrät nicht, ob es ein Konto gibt
-#   20 Mail-Link       an die gespeicherte Adresse, gedrosselt
-#   25 Ende            nur für unbekannte Adressen
+#   20 Mail-Link       an die gespeicherte Adresse, gedrosselt. Bei einer unbekannten Adresse
+#                      dieselbe Seite, aber keine Mail und kein Link
 #   30 Neues Passwort  zweimal, Passwort-Richtlinie
 #   40 Speichern
 #   50 Anmelden        Adresse bestätigt. Ein noch unbestätigtes Konto aus der Registrierung
@@ -34,20 +34,16 @@ resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-identif
   order  = 10
 }
 
-# Für eine unbekannte Adresse geht keine Mail weg (pretend_user_exists lässt den Flow trotzdem weiterlaufen).
-resource "authentik_policy_expression" "runner-event-bestehendes-konto" {
-  name       = "runner-event-bestehendes-konto"
-  expression = <<-EOT
-    user = request.context.get("pending_user")
-    return bool(user and user.pk)
-  EOT
-}
-
+# Unbekannte Adresse: Die Mail-Stage zeigt dieselbe Seite «Mail verschickt», legt aber keinen
+# Link an und verschickt nichts (Authentik, stages/email/stage.py: kein Token für einen
+# ungespeicherten Benutzer). Weiter geht es nur mit einem Link, also nur für bestehende Konten.
+# So sieht die Seite für bekannte und unbekannte Adressen gleich aus.
 resource "authentik_stage_email" "runner-event-passwort-vergessen-mail" {
-  name                     = "runner-event-passwort-vergessen-mail"
-  use_global_settings      = true
-  subject                  = "Neues Passwort setzen"
-  template                 = "email/password_reset.html"
+  name                = "runner-event-passwort-vergessen-mail"
+  use_global_settings = true
+  subject             = "Neues Passwort setzen"
+  # Eigene Vorlage in ../mail-vorlagen/ (Text nennt die Gültigkeit von token_expiry)
+  template                 = "runner-event-passwort-vergessen.html"
   token_expiry             = "minutes=15"
   activate_user_on_success = false
   recovery_max_attempts    = 3
@@ -55,39 +51,9 @@ resource "authentik_stage_email" "runner-event-passwort-vergessen-mail" {
 }
 
 resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-mail" {
-  target               = authentik_flow.runner-event-passwort-vergessen.uuid
-  stage                = authentik_stage_email.runner-event-passwort-vergessen-mail.id
-  order                = 20
-  evaluate_on_plan     = false
-  re_evaluate_policies = true
-}
-
-resource "authentik_policy_binding" "runner-event-passwort-vergessen-mail-bestehend" {
-  target = local.policy_ziel["runner-event-passwort-vergessen-mail"]
-  policy = authentik_policy_expression.runner-event-bestehendes-konto.id
-  order  = 0
-}
-
-# Unbekannte Adresse: Ende mit derselben Auskunft wie bei einem Konto, kein Feld für ein Passwort.
-# Die Seite unterscheidet sich trotzdem von der Seite «Mail verschickt»: Abnahme, ob das reicht.
-resource "authentik_stage_deny" "runner-event-passwort-vergessen-ende" {
-  name         = "runner-event-passwort-vergessen-ende"
-  deny_message = "Falls es ein Konto mit dieser Adresse gibt, haben wir Ihnen eine Mail geschickt."
-}
-
-resource "authentik_flow_stage_binding" "runner-event-passwort-vergessen-ende" {
-  target               = authentik_flow.runner-event-passwort-vergessen.uuid
-  stage                = authentik_stage_deny.runner-event-passwort-vergessen-ende.id
-  order                = 25
-  evaluate_on_plan     = false
-  re_evaluate_policies = true
-}
-
-resource "authentik_policy_binding" "runner-event-passwort-vergessen-ende-unbekannt" {
-  target = local.policy_ziel["runner-event-passwort-vergessen-ende"]
-  policy = authentik_policy_expression.runner-event-bestehendes-konto.id
-  negate = true
-  order  = 0
+  target = authentik_flow.runner-event-passwort-vergessen.uuid
+  stage  = authentik_stage_email.runner-event-passwort-vergessen-mail.id
+  order  = 20
 }
 
 resource "authentik_stage_prompt_field" "runner-event-neues-passwort" {

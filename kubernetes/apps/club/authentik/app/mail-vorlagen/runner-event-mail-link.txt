@@ -1,0 +1,14 @@
+{% autoescape off %}Ihr Link zur Anmeldung
+
+Guten Tag{% if user.name %} {{ user.name }}{% endif %}
+
+Sie möchten sich bei «Dä Schnällscht Rorschacher» anmelden. Mit diesem Link sind Sie direkt angemeldet, ein Passwort brauchen Sie nicht:
+
+{{ url }}
+
+Der Link gilt 15 Minuten und nur einmal. Öffnen Sie ihn am besten auf dem Gerät, auf dem Sie die Anmeldung begonnen haben.
+
+Sie haben keine Anmeldung angefordert? Dann können Sie diese Mail ignorieren, es geschieht nichts.
+
+Diese Mail wurde automatisch verschickt. Bitte antworten Sie nicht darauf.
+{% endautoescape %}

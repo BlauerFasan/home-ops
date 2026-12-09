@@ -1,0 +1,14 @@
+{% extends "runner-event-basis.html" %}
+{# Bestätigung der Registrierung mit Passwort (registrierung-flow.tf, ADR 0024). Gültigkeit wie token_expiry dort. #}
+{% block inhalt %}
+<p style="margin:0 0 16px;font-size:20px;font-weight:bold;">Bitte bestätigen Sie Ihre Mailadresse</p>
+<p style="margin:0;">Guten Tag{% if user.name %} {{ user.name }}{% endif %}</p>
+<p style="margin:12px 0 0;">Sie haben bei «Dä Schnällscht Rorschacher» ein Konto erstellt. Bestätigen Sie Ihre Mailadresse mit diesem Knopf, danach ist das Konto aktiv und Sie sind angemeldet.</p>
+{% include "runner-event-knopf.html" with knopf="Mailadresse bestätigen" %}
+<p style="margin:0;">Der Link gilt 30 Minuten und nur einmal.</p>
+<p style="margin:16px 0 0;"><strong>Sie hatten schon ein Konto mit dieser Adresse?</strong> Dann melden Sie sich mit dem Link bei Ihrem bestehenden Konto an. Ihr bisheriges Passwort gilt weiter, das eben eingegebene wird nicht übernommen. Haben Sie es vergessen, wählen Sie auf der Anmeldeseite «Passwort vergessen».</p>
+{% endblock %}
+{% block fuss %}
+<p style="margin:0;"><strong>Sie haben kein Konto erstellt?</strong> Dann öffnen Sie den Link nicht und ignorieren Sie diese Mail. Jemand hat Ihre Adresse eingegeben. Ohne Ihre Bestätigung wird kein Konto aktiv.</p>
+<p style="margin:12px 0 0;">Falls der Knopf nicht funktioniert, kopieren Sie diese Adresse in den Browser:<br><a href="{{ url }}" style="color:#2b5597;word-break:break-all;">{{ url }}</a></p>
+{% endblock %}

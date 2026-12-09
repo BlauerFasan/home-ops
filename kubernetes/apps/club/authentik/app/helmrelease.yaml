@@ -45,14 +45,21 @@ spec:
             - secretRef:
                   name: authentik-init-db
 
-      # Branding für runner-event (kustomization.yaml, configuration/brand.tf)
+      # Branding und Mail-Vorlagen für runner-event (kustomization.yaml, configuration/brand.tf)
       volumes:
         - name: branding
           configMap:
             name: authentik-branding
+        - name: mail-vorlagen
+          configMap:
+            name: authentik-mail-vorlagen
       volumeMounts:
         - name: branding
           mountPath: /web/dist/custom
+          readOnly: true
+        # Gerendert wird die Mail im Server (Flow), deshalb hier und im Worker
+        - name: mail-vorlagen
+          mountPath: /templates
           readOnly: true
 
       metrics:
@@ -90,6 +97,16 @@ spec:
     worker:
       name: worker
       replicas: 1
+
+      # Mail-Vorlagen für runner-event, wie im Server (Doku von Authentik: im Worker)
+      volumes:
+        - name: mail-vorlagen
+          configMap:
+            name: authentik-mail-vorlagen
+      volumeMounts:
+        - name: mail-vorlagen
+          mountPath: /templates
+          readOnly: true
 
       resources:
         requests:

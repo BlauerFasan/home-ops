@@ -23,6 +23,10 @@ resource "authentik_brand" "runner-event" {
   branding_default_flow_background = local.flow_background
   branding_custom_css              = file("${path.module}/branding.css")
 
+  # Externe Benutzer (alle Konten der App) landen nach der Anmeldung in der App statt auf
+  # /if/user/, die nur interne Benutzer öffnen dürfen («Erlaubnis verweigert»).
+  default_application = authentik_application.runner-event-app.uuid
+
   # Auch wer Authentik direkt aufruft, landet in diesen Flows.
   flow_authentication = authentik_flow.runner-event-login.uuid
   flow_recovery       = authentik_flow.runner-event-passwort-vergessen.uuid

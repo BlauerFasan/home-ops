@@ -129,8 +129,9 @@ resource "authentik_stage_email" "runner-event-registrierung-bestaetigen" {
   name                = "runner-event-registrierung-bestaetigen"
   use_global_settings = true
   subject             = "Bitte bestätigen Sie Ihre Mailadresse"
-  template            = "email/account_confirmation.html"
-  token_expiry        = "minutes=30"
+  # Eigene Vorlage in ../mail-vorlagen/ (Text nennt die Gültigkeit von token_expiry)
+  template     = "runner-event-registrierung.html"
+  token_expiry = "minutes=30"
   # Aktiviert wird nur ein Konto aus der Registrierung, über die Richtlinie unten,
   # nie ein vom Admin gesperrtes.
   activate_user_on_success = false
@@ -166,15 +167,18 @@ resource "authentik_policy_binding" "runner-event-registrierung-anmelden-bestaet
 # Registrierung wird erst jetzt aktiv und erhält das Passwort aus diesem Ablauf.
 # Läuft immer durch (return True).
 resource "authentik_policy_expression" "runner-event-bestaetigt-mit-passwort" {
-  name       = "runner-event-bestaetigt-mit-passwort"
+  name = "runner-event-bestaetigt-mit-passwort"
+  # Passwort über PasswordDevice: User.set_password gibt es seit Authentik 2026.x nicht mehr.
   expression = <<-EOT
+    from authentik.stages.password.models import PasswordDevice
+
     user = request.context.get("pending_user")
     token = request.context.get("is_restored")
     if user and user.pk and user.email and token and token.user_id == user.pk:
         if user.attributes.get("runner_event_unbestaetigt"):
             passwort = (request.context.get("prompt_data") or {}).get("password")
             if passwort:
-                user.set_password(passwort)
+                PasswordDevice.set_password(user, passwort, signal=False)
             user.is_active = True
             user.attributes.pop("runner_event_unbestaetigt", None)
         user.attributes["email_verified_address"] = user.email

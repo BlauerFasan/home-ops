@@ -13,8 +13,6 @@ locals {
     runner-event-login-konto-anlegen         = authentik_flow_stage_binding.runner-event-login-konto-anlegen.id
     runner-event-login-mail-link             = authentik_flow_stage_binding.runner-event-login-mail-link.id
     runner-event-login-anmelden              = authentik_flow_stage_binding.runner-event-login-anmelden.id
-    runner-event-passwort-vergessen-mail     = authentik_flow_stage_binding.runner-event-passwort-vergessen-mail.id
-    runner-event-passwort-vergessen-ende     = authentik_flow_stage_binding.runner-event-passwort-vergessen-ende.id
     runner-event-passwort-vergessen-anmelden = authentik_flow_stage_binding.runner-event-passwort-vergessen-anmelden.id
     runner-event-registrierung-konto         = authentik_flow_stage_binding.runner-event-registrierung-konto.id
     runner-event-registrierung-anmelden      = authentik_flow_stage_binding.runner-event-registrierung-anmelden.id

@@ -1,0 +1,13 @@
+{% extends "runner-event-basis.html" %}
+{# Login per Mail-Link (login-flow.tf, Stage runner-event-mail-link). Gültigkeit wie token_expiry dort. #}
+{% block inhalt %}
+<p style="margin:0 0 16px;font-size:20px;font-weight:bold;">Ihr Link zur Anmeldung</p>
+<p style="margin:0;">Guten Tag{% if user.name %} {{ user.name }}{% endif %}</p>
+<p style="margin:12px 0 0;">Sie möchten sich bei «Dä Schnällscht Rorschacher» anmelden. Mit diesem Knopf sind Sie direkt angemeldet, ein Passwort brauchen Sie nicht.</p>
+{% include "runner-event-knopf.html" with knopf="Jetzt anmelden" %}
+<p style="margin:0;">Der Link gilt 15 Minuten und nur einmal. Öffnen Sie ihn am besten auf dem Gerät, auf dem Sie die Anmeldung begonnen haben.</p>
+{% endblock %}
+{% block fuss %}
+<p style="margin:0;">Sie haben keine Anmeldung angefordert? Dann können Sie diese Mail ignorieren, es geschieht nichts.</p>
+<p style="margin:12px 0 0;">Falls der Knopf nicht funktioniert, kopieren Sie diese Adresse in den Browser:<br><a href="{{ url }}" style="color:#2b5597;word-break:break-all;">{{ url }}</a></p>
+{% endblock %}

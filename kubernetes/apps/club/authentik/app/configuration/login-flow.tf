@@ -56,11 +56,17 @@ resource "authentik_flow_stage_binding" "runner-event-login-identifikation" {
 
 resource "authentik_policy_expression" "runner-event-hat-passwort" {
   name = "runner-event-hat-passwort"
-  # Konten aus dem Mail-Link haben kein Passwort. Ein leeres Feld gilt für Django
-  # als verwendbar, deshalb zusätzlich bool(user.password).
+  # Konten aus dem Mail-Link haben kein Passwort. Seit Authentik 2026.x liegt das
+  # Passwort in einem eigenen PasswordDevice. Ohne Gerät oder mit unbrauchbarem
+  # Hash (beginnt mit «!») gilt das Konto als ohne Passwort.
   expression = <<-EOT
+    from authentik.stages.password.models import PasswordDevice
+
     user = request.context.get("pending_user")
-    return bool(user and user.pk and user.password and user.has_usable_password())
+    if not (user and user.pk):
+        return False
+    geraet = PasswordDevice.objects.filter(user=user).first()
+    return bool(geraet and geraet.password and not geraet.password.startswith("!"))
   EOT
 }
 
@@ -189,8 +195,8 @@ resource "authentik_stage_email" "runner-event-mail-link" {
   name                = "runner-event-mail-link"
   use_global_settings = true
   subject             = "Ihr Link zur Anmeldung"
-  # Aussehen und deutscher Text folgen mit ADR 0006 (Schritt 5).
-  template                 = "email/account_confirmation.html"
+  # Eigene Vorlage in ../mail-vorlagen/ (Text nennt die Gültigkeit von token_expiry)
+  template                 = "runner-event-mail-link.html"
   token_expiry             = "minutes=15"
   activate_user_on_success = false
   # Drosselung des Versands. Ob sie auch im Login greift, sagt die Doku nicht: Abnahme.

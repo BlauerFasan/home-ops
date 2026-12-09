@@ -3,6 +3,8 @@
  * Blau für Bedienung, Rot nur als Akzent (Linie), Schrift Barlow, selbst ausgeliefert.
  * Gesetzt werden vor allem die Variablen von PatternFly (Version 4 und 5), weil sie
  * auch in die Komponenten mit Shadow DOM vererbt werden.
+ * Text-, Hintergrund- und Rahmenfarben bleiben bei Authentik, damit der dunkle Modus
+ * lesbar bleibt (sonst dunkle Schrift auf dunklem Grund).
  */
 @font-face {
   font-family: "Barlow";
@@ -43,10 +45,6 @@
   --pf-global--link--Color: #2b5597;
   --pf-global--link--Color--hover: #1b3360;
   --pf-global--active-color--100: #2b5597;
-  --pf-global--Color--100: #141a21;
-  --pf-global--Color--200: #545e69;
-  --pf-global--BackgroundColor--100: #ffffff;
-  --pf-global--BorderColor--100: #d8dee5;
   --pf-global--danger-color--100: #b42318;
   --pf-global--success-color--100: #166b2e;
   --pf-global--warning-color--100: #8a5a00;
@@ -59,10 +57,6 @@
   --pf-v5-global--primary-color--200: #1b3360;
   --pf-v5-global--link--Color: #2b5597;
   --pf-v5-global--link--Color--hover: #1b3360;
-  --pf-v5-global--Color--100: #141a21;
-  --pf-v5-global--Color--200: #545e69;
-  --pf-v5-global--BackgroundColor--100: #ffffff;
-  --pf-v5-global--BorderColor--100: #d8dee5;
   --pf-v5-global--danger-color--100: #b42318;
   --pf-v5-global--success-color--100: #166b2e;
   --pf-v5-global--warning-color--100: #8a5a00;

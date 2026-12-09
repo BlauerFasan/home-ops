@@ -1,0 +1,16 @@
+{% autoescape off %}Bitte bestätigen Sie Ihre Mailadresse
+
+Guten Tag{% if user.name %} {{ user.name }}{% endif %}
+
+Sie haben bei «Dä Schnällscht Rorschacher» ein Konto erstellt. Bestätigen Sie Ihre Mailadresse mit diesem Link, danach ist das Konto aktiv und Sie sind angemeldet:
+
+{{ url }}
+
+Der Link gilt 30 Minuten und nur einmal.
+
+Sie hatten schon ein Konto mit dieser Adresse? Dann melden Sie sich mit dem Link bei Ihrem bestehenden Konto an. Ihr bisheriges Passwort gilt weiter, das eben eingegebene wird nicht übernommen. Haben Sie es vergessen, wählen Sie auf der Anmeldeseite «Passwort vergessen».
+
+Sie haben kein Konto erstellt? Dann öffnen Sie den Link nicht und ignorieren Sie diese Mail. Jemand hat Ihre Adresse eingegeben. Ohne Ihre Bestätigung wird kein Konto aktiv.
+
+Diese Mail wurde automatisch verschickt. Bitte antworten Sie nicht darauf.
+{% endautoescape %}

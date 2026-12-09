@@ -1,0 +1,13 @@
+{% extends "runner-event-basis.html" %}
+{# «Passwort vergessen» (passwort-vergessen-flow.tf). Gültigkeit wie token_expiry dort. #}
+{% block inhalt %}
+<p style="margin:0 0 16px;font-size:20px;font-weight:bold;">Neues Passwort setzen</p>
+<p style="margin:0;">Guten Tag{% if user.name %} {{ user.name }}{% endif %}</p>
+<p style="margin:12px 0 0;">Sie möchten für Ihr Konto bei «Dä Schnällscht Rorschacher» ein neues Passwort setzen. Mit diesem Knopf wählen Sie es, danach sind Sie angemeldet.</p>
+{% include "runner-event-knopf.html" with knopf="Neues Passwort setzen" %}
+<p style="margin:0;">Der Link gilt 15 Minuten und nur einmal. Bis Sie ein neues Passwort gesetzt haben, gilt das bisherige.</p>
+{% endblock %}
+{% block fuss %}
+<p style="margin:0;"><strong>Sie haben das nicht angefordert?</strong> Dann ignorieren Sie diese Mail. Ihr Passwort bleibt unverändert.</p>
+<p style="margin:12px 0 0;">Falls der Knopf nicht funktioniert, kopieren Sie diese Adresse in den Browser:<br><a href="{{ url }}" style="color:#2b5597;word-break:break-all;">{{ url }}</a></p>
+{% endblock %}

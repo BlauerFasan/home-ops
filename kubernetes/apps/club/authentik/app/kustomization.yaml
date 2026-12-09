@@ -23,6 +23,18 @@ configMapGenerator:
       - ./branding/barlow-condensed-latin-700-normal.woff2
       - ./branding/Barlow-OFL.txt
       - ./branding/Barlow-Condensed-OFL.txt
+  # Deutsche Mail-Vorlagen für runner-event, in Server und Worker unter /templates.
+  # In den Mail-Stages nur mit dem Dateinamen gewählt (configuration/*-flow.tf).
+  - name: authentik-mail-vorlagen
+    files:
+      - ./mail-vorlagen/runner-event-basis.html
+      - ./mail-vorlagen/runner-event-knopf.html
+      - ./mail-vorlagen/runner-event-mail-link.html
+      - ./mail-vorlagen/runner-event-mail-link.txt
+      - ./mail-vorlagen/runner-event-registrierung.html
+      - ./mail-vorlagen/runner-event-registrierung.txt
+      - ./mail-vorlagen/runner-event-passwort-vergessen.html
+      - ./mail-vorlagen/runner-event-passwort-vergessen.txt
 generatorOptions:
   # Fester Name, damit die HelmRelease ihn findet. Neustart bei Änderung über reloader.
   disableNameSuffixHash: true

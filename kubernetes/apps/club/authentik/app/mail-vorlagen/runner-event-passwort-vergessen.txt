@@ -1,0 +1,14 @@
+{% autoescape off %}Neues Passwort setzen
+
+Guten Tag{% if user.name %} {{ user.name }}{% endif %}
+
+Sie möchten für Ihr Konto bei «Dä Schnällscht Rorschacher» ein neues Passwort setzen. Mit diesem Link wählen Sie es, danach sind Sie angemeldet:
+
+{{ url }}
+
+Der Link gilt 15 Minuten und nur einmal. Bis Sie ein neues Passwort gesetzt haben, gilt das bisherige.
+
+Sie haben das nicht angefordert? Dann ignorieren Sie diese Mail. Ihr Passwort bleibt unverändert.
+
+Diese Mail wurde automatisch verschickt. Bitte antworten Sie nicht darauf.
+{% endautoescape %}
