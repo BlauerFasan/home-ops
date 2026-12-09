@@ -183,9 +183,25 @@ resource "authentik_flow_stage_binding" "runner-event-login-konto-anlegen" {
   re_evaluate_policies = true
 }
 
+# Wie runner-event-neues-konto, entfernt aber den vorläufigen Benutzer aus der Identifikation
+# (pretend_user_exists, ungespeichert, Typ internal). Sonst speichert «Konto anlegen» genau
+# diesen Benutzer als internes Konto statt ein neues mit user_type external anzulegen.
+# Mailadresse und Benutzername kommen aus prompt_data.
+resource "authentik_policy_expression" "runner-event-neues-konto-anlegen" {
+  name       = "runner-event-neues-konto-anlegen"
+  expression = <<-EOT
+    plan = request.context["flow_plan"]
+    pending_user = plan.context.get("pending_user")
+    if pending_user is not None and pending_user.pk is not None:
+        return False
+    plan.context.pop("pending_user", None)
+    return True
+  EOT
+}
+
 resource "authentik_policy_binding" "runner-event-login-konto-anlegen-neu" {
   target = local.policy_ziel["runner-event-login-konto-anlegen"]
-  policy = authentik_policy_expression.runner-event-neues-konto.id
+  policy = authentik_policy_expression.runner-event-neues-konto-anlegen.id
   order  = 0
 }
 
