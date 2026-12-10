@@ -9,7 +9,7 @@ data:
   config.yaml: |
     endpoints:
       - name: postgres-club-18
-        group: infrastructure
+        group: club
         url: tcp://club-18-rw.club.svc.cluster.local:5432
         interval: 1m
         ui:

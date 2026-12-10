@@ -37,4 +37,4 @@ spec:
       APP: *app
       GATUS_SUBDOMAIN: auth.dsr
       GATUS_DOMAIN: ${SECRET_DOMAIN_3}
-      GATUS_GROUP: infrastructure
+      GATUS_GROUP: club

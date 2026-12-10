@@ -35,4 +35,4 @@ spec:
       GATUS_SUBDOMAIN: dsr
       GATUS_DOMAIN: ${SECRET_DOMAIN_3}
       GATUS_PATH: /readyz
-      GATUS_GROUP: services
+      GATUS_GROUP: club
