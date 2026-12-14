@@ -25,7 +25,7 @@ spec:
 
   values:
     controllers:
-      runner-event:
+      runner-event-test:
         type: deployment
         strategy: RollingUpdate
         replicas: 1
