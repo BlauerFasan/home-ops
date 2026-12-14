@@ -75,8 +75,11 @@ resource "authentik_flow_stage_binding" "runner-event-quelle-registrierung-anmel
 resource "authentik_property_mapping_source_oauth" "runner-event-google" {
   name       = "runner-event: Google, nur bestätigte Adresse"
   expression = <<-EOT
+    # Google meldet die Bestätigung je nach Endpunkt als email_verified (OIDC) oder
+    # verified_email (ältere Userinfo). Nur ein echtes True zählt.
+    bestaetigt = info.get("email_verified") is True or info.get("verified_email") is True
     adresse = (info.get("email") or "").strip()
-    if adresse and info.get("email_verified") is True:
+    if adresse and bestaetigt:
         return {
             "username": adresse,
             "email": adresse,
