@@ -1,0 +1,38 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app runner-event-test
+spec:
+  targetNamespace: club
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  path: ./kubernetes/apps/club/runner-event-test/app
+  components:
+    - ../../../../components/gatus/guarded
+  dependsOn:
+    - name: envoy-gateway
+      namespace: network
+    - name: club-cluster
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  prune: true
+  wait: false
+  interval: 30m
+  retryInterval: 1m
+  timeout: 5m
+  postBuild:
+    substituteFrom:
+      - name: cluster-secrets
+        kind: Secret
+    substitute:
+      APP: *app
+      # Hostname pro Umgebung: gilt für HTTPRoute und Gatus-Check gleichermassen.
+      GATUS_SUBDOMAIN: test.dsr
+      GATUS_DOMAIN: ${SECRET_DOMAIN_3}
+      GATUS_PATH: /readyz
+      GATUS_GROUP: club
