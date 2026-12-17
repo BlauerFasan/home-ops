@@ -126,8 +126,8 @@ spec:
             command: ["/bin/sh", "-c"]
             env:
               # renovate: datasource=github-release-attachments depName=christiaangoossens/hass-oidc-auth
-              OIDC_VERSION: v1.3.0
-              OIDC_SHA256: ff987029cf5888bb922ba3374e758aa44824d28944a5b4e5a1515965e7dddccb
+              OIDC_VERSION: v1.4.0
+              OIDC_SHA256: b0d27b8128ccc9bdca9f0962fd5fa44c5c790c34fa6c01851b73a8ac4b43a0fb
             args:
               - |
                 set -eu
