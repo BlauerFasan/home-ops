@@ -14,6 +14,15 @@
   registryAliases: {
     "mirror.gcr.io": "registry-1.docker.io",
   },
+  hostRules: [
+    {
+      description: "Private GHCR images (e.g. ghcr.io/blauerfasan/runner-event)",
+      matchHost: "ghcr.io",
+      hostType: "docker",
+      username: "BlauerFasan",
+      password: "{{ secrets.GHCR_TOKEN }}",
+    },
+  ],
   schedule: ["every weekend"],
   ignorePaths: ["**/*.sops.*"],
   flux: {
