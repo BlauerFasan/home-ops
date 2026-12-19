@@ -45,8 +45,6 @@ spec:
             env:
               #General
               TZ: ${CLUSTER_TIMEZONE}
-              # Opt-in to optimized ML models (v3.3 perf/accuracy improvements)
-              MACHINE_LEARNING_MODEL_REVISION: v2
 
             envFrom:
               - configMapRef:
