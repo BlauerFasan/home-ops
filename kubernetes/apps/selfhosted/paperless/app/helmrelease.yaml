@@ -53,6 +53,9 @@ spec:
             env:
               #General
               PAPERLESS_URL: https://dms.${SECRET_DOMAIN}
+              # Paperless-ngx >= 3.5 only answers configured host names;
+              # paperless-ai-next talks to the in-cluster service name.
+              PAPERLESS_ALLOWED_HOSTS: dms.${SECRET_DOMAIN},paperless.selfhosted.svc.cluster.local
               PAPERLESS_PORT: &port 8000
               PAPERLESS_TIME_ZONE: ${CLUSTER_TIMEZONE}
               PAPERLESS_TASK_WORKERS: 2
