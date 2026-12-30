@@ -108,6 +108,8 @@ spec:
                 memory: 256Mi
 
     defaultPodOptions:
+      # app-template 5 mountet das Token nicht mehr automatisch; der gatus-sidecar braucht die Kubernetes-API.
+      automountServiceAccountToken: true
       securityContext:
         runAsNonRoot: true
         runAsUser: 65534

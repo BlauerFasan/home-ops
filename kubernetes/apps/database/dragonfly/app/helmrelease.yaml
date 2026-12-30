@@ -99,5 +99,9 @@ spec:
             interval: 1m
             scrapeTimeout: 10s
 
+    defaultPodOptions:
+      # app-template 5 mountet das Token nicht mehr automatisch; der Operator braucht die Kubernetes-API.
+      automountServiceAccountToken: true
+
     serviceAccount:
       dragonfly-operator: {}
