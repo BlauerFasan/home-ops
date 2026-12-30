@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kyverno
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: kyverno
+  interval: 1h
+  values:
+    # Der Webhook des Charts nimmt kube-system standardmässig aus; Cilium und
+    # CoreDNS starten also auch dann, wenn Kyverno nicht läuft.
+    admissionController:
+      # Drei Replikas, damit der Webhook erreichbar bleibt, sobald Regeln auf Enforce stehen.
+      replicas: 3
+    backgroundController:
+      replicas: 1
+    cleanupController:
+      replicas: 1
+    reportsController:
+      replicas: 1
+    features:
+      policyExceptions:
+        enabled: true
+        # Ausnahmen liegen zentral im Namespace kyverno und damit im Git.
+        namespace: kyverno

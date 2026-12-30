@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kyverno-policies
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: kyverno-policies
+  interval: 1h
+  values:
+    # Pod Security Standards, Stufe Baseline.
+    podSecurityStandard: baseline
+    # Audit: nichts wird abgelehnt, Verstösse landen nur in den PolicyReports.
+    # Pro Regel auf Enforce stellen über validationFailureActionByPolicy.
+    validationFailureAction: Audit
+    # Solange nur auditiert wird, darf ein Ausfall von Kyverno keine Pods blockieren.
+    # Beim Wechsel auf Enforce auf Fail stellen.
+    failurePolicy: Ignore
