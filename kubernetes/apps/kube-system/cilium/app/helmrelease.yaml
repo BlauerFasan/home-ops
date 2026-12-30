@@ -58,14 +58,14 @@ spec:
             - source.namespace
             - source.pod_name
             - source.workloads
-            - source.labels
+            - source.identity
             - destination.namespace
             - destination.pod_name
             - destination.workloads
-            - destination.labels
+            - destination.identity
             - destination_names
           fileMaxSizeMb: 20
-          fileMaxBackups: 20
+          fileMaxBackups: 50
           fileCompress: true
       relay:
         enabled: true
