@@ -55,7 +55,7 @@ spec:
             dependsOn: init-db
             image: &image
               repository: ghcr.io/blauerfasan/runner-event
-              tag: v0.6.0@sha256:d60c09d9873604a58da1977b89881615a6a9938377b1d598f2748166174d6295
+              tag: v0.7.0@sha256:7e5b4a5f19165e87b076a1917015e90fdcaaed70f56fcbb86c277c652020828f
               pullPolicy: IfNotPresent
             args:
               - migrate
