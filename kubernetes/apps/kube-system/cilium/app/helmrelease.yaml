@@ -34,6 +34,39 @@ spec:
       enabled: false
     hubble:
       enabled: true
+      # Der Ringpuffer hält nur wenige Minuten. Der Export schreibt neue Verbindungen
+      # pro Node nach /var/run/cilium/hubble/ (tmpfs), als Grundlage für die Network Policies.
+      export:
+        static:
+          enabled: true
+          allowList:
+            # Verbindungsaufbau TCP, UDP-Anfragen und alles Verworfene
+            - '{"reply":[false],"tcp_flags":[{"SYN":true}]}'
+            - '{"reply":[false],"protocol":["udp"]}'
+            - '{"verdict":["DROPPED"]}'
+          denyList:
+            # Kubelet-Probes und DNS würden das Log fluten
+            - '{"source_label":["reserved:host"]}'
+            - '{"destination_port":["53"]}'
+          fieldMask:
+            - time
+            - verdict
+            - traffic_direction
+            - IP.source
+            - IP.destination
+            - l4
+            - source.namespace
+            - source.pod_name
+            - source.workloads
+            - source.labels
+            - destination.namespace
+            - destination.pod_name
+            - destination.workloads
+            - destination.labels
+            - destination_names
+          fileMaxSizeMb: 20
+          fileMaxBackups: 20
+          fileCompress: true
       relay:
         enabled: true
         rollOutPods: true
