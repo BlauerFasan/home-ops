@@ -70,6 +70,10 @@ spec:
               GATUS_CONFIG_PATH: /config
               GATUS_DELAY_START_SECONDS: 5
               SECRET_EXTERNAL_DOMAIN: ${SECRET_DOMAIN_2}
+              # Gatus ersetzt diese Variablen selbst in den *-gatus-ep ConfigMaps (GATUS_DOMAIN in den ks.yaml)
+              SECRET_DOMAIN_2: ${SECRET_DOMAIN_2}
+              SECRET_DOMAIN_3: ${SECRET_DOMAIN_3}
+              SECRET_DOMAIN_4: ${SECRET_DOMAIN_4}
               WEB_PORT: &port 80
 
             envFrom:
