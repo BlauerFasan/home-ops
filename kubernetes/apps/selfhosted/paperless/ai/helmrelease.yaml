@@ -47,35 +47,34 @@ spec:
               SCAN_INTERVAL: "*/10 * * * *"
 
               # App Config
-              RAG_SERVICE_ENABLED: "no"
               LOG_LEVEL: info
               TRUST_PROXY: "1"
               COOKIE_SECURE_MODE: auto
-              ALLOW_REMOTE_SETUP: "yes"
 
               # Feature Flags
-              ACTIVATE_TAGGING: yes
-              ACTIVATE_CORRESPONDENTS: yes
-              ACTIVATE_DOCUMENT_TYPE: yes
-              ACTIVATE_TITLE: yes
-              ACTIVATE_CUSTOM_FIELDS: yes
+              ACTIVATE_TAGGING: "yes"
+              ACTIVATE_CORRESPONDENTS: "yes"
+              ACTIVATE_DOCUMENT_TYPE: "yes"
+              ACTIVATE_TITLE: "yes"
+              ACTIVATE_CUSTOM_FIELDS: "yes"
 
               #AI Config
               AI_PROVIDER: ollama
               OLLAMA_API_URL: http://ollama.ai.svc.cluster.local:11434
               OLLAMA_MODEL: mistral-paperless:latest
-              OLLAMA_THINK: no
-              OLLAMA_NUM_CTX: "14000"
-              TOKEN_LIMIT: "11800"
-              RESPONSE_TOKENS: "2300"
+              OLLAMA_THINK: "no"
+              TOKEN_LIMIT: "24000"
+              RESPONSE_TOKENS: "1500"
+              CONTENT_MAX_LENGTH: "45000"
+              AI_TEMPERATURE_ANALYSIS: "0.1"
 
               #Paperless Config
               PAPERLESS_API_URL: http://paperless.selfhosted.svc.cluster.local:8000/api
-              PROCESS_PREDEFINED_DOCUMENTS: yes
+              PROCESS_PREDEFINED_DOCUMENTS: "yes"
               TAGS: "KI-Inbox"
-              USE_EXISTING_DATA: yes
-              RESTRICT_TO_EXISTING_DOCUMENT_TYPES: yes
-              ADD_AI_PROCESSED_TAG: yes
+              USE_EXISTING_DATA: "yes"
+              RESTRICT_TO_EXISTING_DOCUMENT_TYPES: "yes"
+              ADD_AI_PROCESSED_TAG: "yes"
               AI_PROCESSED_TAG_NAME: "KI-Analysiert"
 
             envFrom:
